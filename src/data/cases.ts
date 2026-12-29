@@ -1,7 +1,7 @@
 export interface ClinicalCase {
   id: string;
   title: string;
-  category: 'carillas' | 'ortodoncia' | 'blanqueamiento' | 'implantes';
+  category: 'carillas' | 'restauracion' | 'blanqueamiento' | 'implantes';
   categoryLabel: string;
   sessions: string;
   duration: string;
@@ -34,35 +34,35 @@ export const CLINICAL_CASES: ClinicalCase[] = [
   },
   {
     id: 'case-2',
-    title: 'Rehabilitación Estética Superior',
+    title: 'Aclaramiento Biomimético LED',
     category: 'blanqueamiento',
     categoryLabel: 'Aclaramiento',
-    sessions: '3 sesiones',
-    duration: '14 días',
-    shade: 'Tono progresivo',
+    sessions: '2 sesiones',
+    duration: '10 días',
+    shade: 'Aclaramiento natural',
     beforeImage: 'images/ba_before_2.jpg',
     afterImage: 'images/ba_after_2.jpg',
-    description: 'Ajuste de bordes desgastados, armonización gingival conservadora y protocolo de aclaramiento LED con remineralización.',
-    technique: 'Profilaxis AirFlow + aclaramiento LED + resina microhíbrida',
+    description: 'Protocolo de aclaramiento clínico en consultorio con barrera gingival, gel remineralizante y seguimiento de sensibilidad.',
+    technique: 'Profilaxis AirFlow + aclaramiento LED + desensibilizante',
     doctorId: 'doc-valentina',
     doctorName: 'Dra. Paula Herrera',
-    patientQuote: 'Me indicaron qué esperar con la sensibilidad y todo salió muy cómodo.',
+    patientQuote: 'Me indicaron qué esperar con la sensibilidad y el tono final quedó muy natural.',
   },
   {
     id: 'case-3',
-    title: 'Ortodoncia Invisible + Aclaramiento',
-    category: 'ortodoncia',
-    categoryLabel: 'Ortodoncia Invisible',
-    sessions: '9 meses',
-    duration: '18 alineadores',
-    shade: 'Tono natural',
+    title: 'Restauración Estética de Incisivo Central',
+    category: 'restauracion',
+    categoryLabel: 'Restauración estética',
+    sessions: '1–2 sesiones',
+    duration: '1 semana',
+    shade: 'Tono integrado',
     beforeImage: 'images/ba_before_3.jpg',
     afterImage: 'images/ba_after_3.jpg',
-    description: 'Alineación progresiva con 18 etapas de alineadores removibles y acabado final con higiene clínica y aclaramiento suave.',
-    technique: 'Alineadores removibles + escaneo iTero 5D + retención',
+    description: 'Tratamiento conservador de pigmentación focal en diente anterior 11 mediante estratificación estética e igualación del esmalte vecino.',
+    technique: 'Aclaramiento selectivo + resina/cerámica estética estratificada',
     doctorId: 'doc-camila',
     doctorName: 'Dra. Marcela Pineda',
-    patientQuote: 'Pude asistir a reuniones y presentaciones con total comodidad durante todo el proceso.',
+    patientQuote: 'Ahora la mancha del diente frontal desapareció por completo y luce igual al resto.',
   },
   {
     id: 'case-4',

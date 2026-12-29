@@ -9,7 +9,7 @@ import { SmileSelfieSimulator } from '../components/SmileSelfieSimulator';
 const CASE_FILTERS: { id: ClinicalCase['category'] | 'todos'; label: string }[] = [
   { id: 'todos', label: 'Todos los casos' },
   { id: 'carillas', label: 'Carillas E-Max' },
-  { id: 'ortodoncia', label: 'Ortodoncia Invisible' },
+  { id: 'restauracion', label: 'Restauración Estética' },
   { id: 'blanqueamiento', label: 'Aclaramiento' },
   { id: 'implantes', label: 'Implantes' },
 ];
