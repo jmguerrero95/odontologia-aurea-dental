@@ -35,7 +35,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: var(--color-porcelain);
     color: var(--color-ink);

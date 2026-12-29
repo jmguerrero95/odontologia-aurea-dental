@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import {
   CheckCircle2,
+  Clock,
   ExternalLink,
+  Mail,
   MessageCircle,
   Navigation,
   Phone,
@@ -120,6 +122,51 @@ export const EmergenciesPage: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Schedule distinction: regular hours vs after-hours emergency guard */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="flex items-start gap-4 rounded-2xl border border-line bg-white p-5 shadow-clinical-sm">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-tint text-teal-hover">
+              <Clock className="h-5 w-5" />
+            </span>
+            <div className="space-y-1 text-[13px]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-hover">
+                Horario regular de clínica
+              </p>
+              <p className="font-bold text-pine">{BRAND.hoursRegularSummary}</p>
+              <p className="text-muted">Citas programadas, valoraciones y controles.</p>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 font-semibold">
+                <a href={`tel:${BRAND.phoneHref}`} className="text-pine hover:text-teal">
+                  Citas: {BRAND.phoneDisplay}
+                </a>
+                <a href={`mailto:${BRAND.email}`} className="text-teal-hover hover:underline">
+                  <Mail className="mr-1 inline h-3.5 w-3.5" />
+                  {BRAND.email}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 rounded-2xl border border-danger-border bg-white p-5 shadow-clinical-sm">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-danger-tint text-danger">
+              <Phone className="h-5 w-5" />
+            </span>
+            <div className="space-y-1 text-[13px]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-danger">
+                Guardia de urgencias 24/7
+              </p>
+              <p className="font-bold text-pine">{BRAND.hoursEmergency}</p>
+              <p className="text-muted">Línea exclusiva para dolor agudo, fracturas o trauma dental.</p>
+              <p className="pt-1 font-bold">
+                <a href={`tel:${BRAND.emergencyHref}`} className="text-danger hover:underline">
+                  Guardia 24/7: {BRAND.emergencyDisplay}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>

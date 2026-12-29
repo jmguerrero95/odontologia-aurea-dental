@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { assetUrl } from '../config/brand';
 import type { Doctor } from '../data/doctors';
 
@@ -34,10 +34,8 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onSelectProfile,
         <p className="text-[11.5px] font-bold text-teal-hover">{doctor.registry}</p>
 
         <div className="mt-auto flex items-center justify-between border-t border-line pt-3.5">
-          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-ink">
-            <Star className="h-3.5 w-3.5 fill-gold text-gold" />
-            {doctor.rating}
-            <span className="font-normal text-subtle">({doctor.reviewsCount})</span>
+          <span className="text-[12px] font-semibold text-muted">
+            {doctor.experienceYears} años exp.
           </span>
           <button
             type="button"

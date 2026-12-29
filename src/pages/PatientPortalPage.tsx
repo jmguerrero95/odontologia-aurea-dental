@@ -15,7 +15,7 @@ import {
 import { useClinic, type Appointment } from '../context/ClinicContext';
 import { MEMBERSHIP_PLANS } from '../data/plans';
 import { assetUrl } from '../config/brand';
-import { formatReadableDate, getNextBusinessDays } from '../utils/format';
+import { capitalizeFirst, formatReadableDate, formatShortDateCO, getNextBusinessDays } from '../utils/format';
 import { QrPassCard } from '../components/QrPassCard';
 
 type Tab = 'resumen' | 'citas' | 'dsd' | 'pagos' | 'mensajes';
@@ -43,14 +43,14 @@ export const PatientPortalPage: React.FC = () => {
   const nextAppt = activeAppointments[0] ?? appointments[0];
   const currentPlan = MEMBERSHIP_PLANS.find((p) => p.id === activePlanId) ?? MEMBERSHIP_PLANS[1];
 
-  const patientFullName = nextAppt?.patientName || 'Laura Gómez';
-  const patientFirstName = patientFullName.trim().split(/\s+/)[0] || 'Laura';
+  const patientFullName = nextAppt?.patientName || 'Natalia Mejía Osorio';
+  const patientFirstName = patientFullName.trim().split(/\s+/)[0] || 'Natalia';
   const patientInitials = patientFullName
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
-    .join('') || 'LG';
+    .join('') || 'NM';
 
   useEffect(() => {
     if (tab === 'mensajes') {
@@ -85,7 +85,7 @@ export const PatientPortalPage: React.FC = () => {
                   Portal del Paciente · Demo Interactiva
                 </p>
                 <div className="mt-3 flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-[14px] font-extrabold text-pine">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-light/60 bg-pine-soft font-display text-[14px] font-bold text-gold-light">
                     {patientInitials}
                   </span>
                   <div className="min-w-0">
@@ -159,11 +159,11 @@ export const PatientPortalPage: React.FC = () => {
                     { label: 'PROGRESO', value: '50%', sub: 'Fase 2: Mock-up 3D', color: 'text-teal-hover' },
                     {
                       label: 'PRÓXIMA CITA',
-                      value: nextAppt ? nextAppt.dateISO.slice(5) : '—',
+                      value: nextAppt ? formatShortDateCO(nextAppt.dateISO) : '—',
                       sub: nextAppt ? nextAppt.timeLabel : 'Sin citas',
                       color: 'text-pine',
                     },
-                    { label: 'CUOTAS AL DÍA', value: '4 / 12', sub: '01 Feb · $ 340k', color: 'text-gold-text' },
+                    { label: 'CUOTAS AL DÍA', value: '4 / 12', sub: '01 feb 2027 · $\u00A0340k', color: 'text-gold-text' },
                     { label: 'ESTUDIOS 3D', value: '2 docs', sub: 'DSD v2 & CBCT', color: 'text-wa-hover' },
                   ].map((k) => (
                     <div key={k.label} className="rounded-2xl border border-line bg-white p-4 shadow-clinical-sm">
@@ -186,8 +186,8 @@ export const PatientPortalPage: React.FC = () => {
                         <h2 className="font-display text-[22px] font-bold leading-snug text-white">
                           {nextAppt.treatmentTitle}
                         </h2>
-                        <p className="text-[12.5px] capitalize text-[#C7D8D4]">
-                          {formatReadableDate(nextAppt.dateISO)} · {nextAppt.timeLabel}
+                        <p className="text-[12.5px] text-[#C7D8D4]">
+                          {capitalizeFirst(formatReadableDate(nextAppt.dateISO))} · {nextAppt.timeLabel}
                         </p>
                         <p className="text-[12.5px] text-gold-light">{nextAppt.doctorName}</p>
                         <div className="flex flex-wrap gap-2 pt-2">
@@ -273,8 +273,8 @@ export const PatientPortalPage: React.FC = () => {
                         </span>
                       </div>
                       <p className="font-display text-[19px] font-bold text-pine">{apt.treatmentTitle}</p>
-                      <p className="text-[13px] capitalize text-muted">
-                        {formatReadableDate(apt.dateISO)} · {apt.timeLabel} · {apt.doctorName}
+                      <p className="text-[13px] text-muted">
+                        {capitalizeFirst(formatReadableDate(apt.dateISO))} · {apt.timeLabel} · {apt.doctorName}
                       </p>
                     </div>
                     {apt.status !== 'cancelada' && (
@@ -348,7 +348,7 @@ export const PatientPortalPage: React.FC = () => {
                   <div className="mt-3 h-3 overflow-hidden rounded-full bg-mist">
                     <div className="h-full w-1/3 rounded-full bg-gold" />
                   </div>
-                  <p className="mt-2 text-[12.5px] text-muted">4 de 12 cuotas al día · Próximo vencimiento: 01 Feb ($ 340.000 COP)</p>
+                  <p className="mt-2 text-[12.5px] text-muted">4 de 12 cuotas al día · Próximo vencimiento: 01 feb 2027 ($&nbsp;340.000&nbsp;COP)</p>
                 </div>
                 <div className="rounded-2xl border border-line bg-white p-5 shadow-clinical-sm">
                   <p className="font-display text-[19px] font-bold text-pine">Membresía activa: {currentPlan.name}</p>

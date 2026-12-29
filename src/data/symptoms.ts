@@ -60,7 +60,7 @@ export const SYMPTOMS: SymptomOption[] = [
   {
     id: 'sym-prevent',
     label: 'Limpieza o revisión',
-    shortDesc: 'Prevención semestral sin dolor',
+    shortDesc: 'Prevención semestral de bajo estrés',
     recommendedTreatmentSlug: 'profilaxis-ultrasonica-airflow',
     recommendedTitle: 'Profilaxis AirFlow® + Escaneo',
     recommendedReason: 'Higiene avanzada con agua tibia y eritritol que elimina manchas y biofilm cuidando encías, carillas e implantes.',

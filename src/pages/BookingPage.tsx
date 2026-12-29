@@ -4,7 +4,7 @@ import { AlertCircle, ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-r
 import { TREATMENTS } from '../data/treatments';
 import { DOCTORS } from '../data/doctors';
 import { assetUrl, BRAND } from '../config/brand';
-import { formatCOP, formatReadableDate, getNextBusinessDays } from '../utils/format';
+import { capitalizeFirst, formatCOPNbsp, formatReadableDate, getNextBusinessDays } from '../utils/format';
 import { useClinic } from '../context/ClinicContext';
 
 const MORNING_SLOTS = ['08:00 AM', '09:15 AM', '10:30 AM', '11:45 AM'];
@@ -201,7 +201,7 @@ export const BookingPage: React.FC = () => {
                         />
                         <div className="min-w-0">
                           <p className="truncate text-[13.5px] font-extrabold text-pine">{tr.shortTitle}</p>
-                          <p className="text-[11.5px] text-muted">{tr.duration} · Desde {formatCOP(tr.priceFrom)}</p>
+                          <p className="text-[11.5px] text-muted">{tr.duration} · Desde {formatCOPNbsp(tr.priceFrom)}</p>
                         </div>
                       </button>
                     );
@@ -388,7 +388,7 @@ export const BookingPage: React.FC = () => {
                       required
                       value={patientName}
                       onChange={(e) => setPatientName(e.target.value)}
-                      placeholder="Ej. Laura Gómez Restrepo"
+                      placeholder="Ej. Natalia Mejía Osorio"
                       className="w-full rounded-xl border border-line-strong bg-porcelain px-3.5 py-2.5 text-[13.5px] font-medium text-ink focus:border-teal focus:bg-white focus:outline-none"
                     />
                   </label>
@@ -482,7 +482,7 @@ export const BookingPage: React.FC = () => {
               <dl className="space-y-2.5 border-t border-line pt-4 text-[13px]">
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted">Fecha</dt>
-                  <dd className="text-right font-bold capitalize text-pine">{formatReadableDate(dateISO)}</dd>
+                  <dd className="text-right font-bold text-pine">{capitalizeFirst(formatReadableDate(dateISO))}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted">Hora</dt>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, Clock, Globe, Languages, ShieldCheck, Star, X } from 'lucide-react';
+import { Award, Calendar, Clock, Globe, Languages, ShieldCheck, X } from 'lucide-react';
 import { DOCTORS, type Doctor } from '../data/doctors';
 import { assetUrl, BRAND } from '../config/brand';
 import { useClinic } from '../context/ClinicContext';
@@ -54,8 +54,8 @@ export const TeamTechPage: React.FC = () => {
               Un santuario odontológico diseñado para tu calma
             </h1>
             <p className="text-[15.5px] leading-relaxed text-muted">
-              4 suites privadas insonorizadas, aromaterapia, pantallas en techo para relajación, central de
-              esterilización tipo hospitalario ISO y equipamiento de diagnóstico digital propio.
+              4 suites privadas con insonorización acústica, central de esterilización con protocolo hospitalario y
+              equipos de diagnóstico digital en la misma sede.
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="rounded-full border border-teal-border bg-teal-tint px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-hover">
@@ -221,8 +221,8 @@ export const TeamTechPage: React.FC = () => {
                   <span>{selectedDoctor.availability}</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Star className="h-4 w-4 fill-gold text-gold" />
-                  <span>{selectedDoctor.rating}/5 basado en {selectedDoctor.reviewsCount} reseñas verificadas</span>
+                  <Award className="h-4 w-4 text-teal" />
+                  <span>{selectedDoctor.experienceYears} años de experiencia clínica</span>
                 </p>
               </div>
 

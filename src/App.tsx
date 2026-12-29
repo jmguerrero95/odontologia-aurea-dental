@@ -12,6 +12,7 @@ import { BookingPage } from './pages/BookingPage';
 import { ConfirmationPage } from './pages/ConfirmationPage';
 import { PatientPortalPage } from './pages/PatientPortalPage';
 import { EmergenciesPage } from './pages/EmergenciesPage';
+import { LegalPage } from './pages/LegalPage';
 
 export const App: React.FC = () => {
   return (
@@ -29,6 +30,7 @@ export const App: React.FC = () => {
             <Route path="/confirmacion" element={<ConfirmationPage />} />
             <Route path="/portal" element={<PatientPortalPage />} />
             <Route path="/urgencias" element={<EmergenciesPage />} />
+            <Route path="/legal/:slug" element={<LegalPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

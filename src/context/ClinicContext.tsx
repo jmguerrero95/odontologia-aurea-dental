@@ -43,6 +43,7 @@ export interface BookingPrefill {
   dateISO?: string;
   isEmergency?: boolean;
   financingSummary?: string;
+  agreementId?: string;
 }
 
 export interface ToastItem {
@@ -71,7 +72,7 @@ interface ClinicContextValue {
   dismissToast: (id: string) => void;
 }
 
-const STORAGE_KEY = 'aurea_dental_state_v1';
+const STORAGE_KEY = 'aurea_dental_state_v2';
 
 const defaultDates = getNextBusinessDays(5, false);
 
@@ -82,14 +83,14 @@ const SEED_APPOINTMENTS: Appointment[] = [
     treatmentSlug: 'diseno-de-sonrisa-3d',
     treatmentTitle: 'Prueba Mock-up 3D en Boca (Diseño de Sonrisa)',
     doctorId: 'doc-valentina',
-    doctorName: 'Dra. Valentina Morales',
+    doctorName: 'Dra. Paula Herrera',
     dateISO: defaultDates[1] || defaultDates[0],
     timeLabel: '10:30 AM',
-    patientName: 'Laura Gómez Restrepo',
+    patientName: 'Natalia Mejía Osorio',
     patientPhone: '+57 315 742 8890',
-    patientEmail: 'laura.gomez@correo.com',
+    patientEmail: 'natalia.mejia@correo.com',
     insurance: 'SURA Salud',
-    notes: 'Revisión de tono BL4 y bordes incisales.',
+    notes: 'Revisión de tono natural B1 y bordes incisales.',
     priceEstimate: 120_000,
     status: 'confirmada',
     createdAt: new Date().toISOString(),
@@ -100,23 +101,23 @@ const SEED_MESSAGES: PortalMessage[] = [
   {
     id: 'msg-1',
     sender: 'clinic',
-    author: 'Dra. Valentina Morales',
-    text: '¡Hola Laura! Ya tenemos listo tu diseño digital DSD v2 en tono BL4. En la próxima cita probaremos el mock-up real para que te veas al espejo.',
-    timestamp: 'Ayer · 4:15 PM',
+    author: 'Dra. Paula Herrera',
+    text: 'Hola Natalia. Ya dejamos listo el análisis digital previo en tono B1. En la próxima cita probaremos el mock-up para revisar proporciones contigo.',
+    timestamp: 'Ayer · 4:15 p. m.',
   },
   {
     id: 'msg-2',
     sender: 'patient',
-    author: 'Laura Gómez',
-    text: '¡Qué emoción doctora! ¿Debo llegar con alguna preparación especial?',
-    timestamp: 'Ayer · 5:02 PM',
+    author: 'Natalia Mejía',
+    text: 'Perfecto doctora, ¿debo llevar alguna indicación especial antes de la consulta?',
+    timestamp: 'Ayer · 5:02 p. m.',
   },
   {
     id: 'msg-3',
     sender: 'clinic',
-    author: 'Concierge Aurea',
-    text: 'Solo llegar 10 minutos antes con tu código QR. Tendremos valet parking reservado sin costo en el sótano -2.',
-    timestamp: 'Hoy · 9:10 AM',
+    author: 'Recepción Aurea',
+    text: 'Solo llegar 10 minutos antes con tu código QR. Hay parqueadero disponible para pacientes en el sótano -2.',
+    timestamp: 'Hoy · 9:10 a. m.',
   },
 ];
 
@@ -135,7 +136,7 @@ function loadState(): PersistedState {
         appointments: SEED_APPOINTMENTS,
         emergencyAlerts: [],
         portalMessages: SEED_MESSAGES,
-        activePlanId: 'plan-plus',
+        activePlanId: null,
       };
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
@@ -143,14 +144,14 @@ function loadState(): PersistedState {
       appointments: Array.isArray(parsed.appointments) && parsed.appointments.length > 0 ? parsed.appointments : SEED_APPOINTMENTS,
       emergencyAlerts: Array.isArray(parsed.emergencyAlerts) ? parsed.emergencyAlerts : [],
       portalMessages: Array.isArray(parsed.portalMessages) && parsed.portalMessages.length > 0 ? parsed.portalMessages : SEED_MESSAGES,
-      activePlanId: parsed.activePlanId ?? 'plan-plus',
+      activePlanId: parsed.activePlanId ?? null,
     };
   } catch {
     return {
       appointments: SEED_APPOINTMENTS,
       emergencyAlerts: [],
       portalMessages: SEED_MESSAGES,
-      activePlanId: 'plan-plus',
+      activePlanId: null,
     };
   }
 }
@@ -249,7 +250,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ...prev,
         emergencyAlerts: [alert, ...prev.emergencyAlerts],
       }));
-      showToast('Alerta de urgencia registrada. El especialista te llamará en menos de 5 min.', 'warning');
+      showToast('Alerta de urgencia registrada. El equipo de guardia te contactará en breve.', 'warning');
       return alert;
     },
     [showToast]
@@ -263,7 +264,7 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const msg: PortalMessage = {
         id: `msg-${Date.now()}`,
         sender: 'patient',
-        author: persisted.appointments[0]?.patientName || 'Laura Gómez',
+        author: persisted.appointments[0]?.patientName || 'Natalia Mejía Osorio',
         text: trimmed,
         timestamp: `Hoy · ${now}`,
       };
@@ -279,21 +280,21 @@ export const ClinicProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             {
               id: `msg-reply-${Date.now()}`,
               sender: 'clinic',
-              author: 'Concierge Aurea',
-              text: 'Recibimos tu mensaje. La Dra. Morales o nuestra coordinadora clínica te responderá en breve por este medio y WhatsApp.',
+              author: 'Recepción Aurea',
+              text: 'Recibimos tu mensaje. Nuestro equipo clínico responderá en horario hábil por este medio o por WhatsApp.',
               timestamp: `Hoy · ${now}`,
             },
           ],
         }));
       }, 900);
     },
-    []
+    [persisted.appointments]
   );
 
   const selectPlan = useCallback(
     (planId: string) => {
       setPersisted((prev) => ({ ...prev, activePlanId: planId }));
-      showToast('Membresía seleccionada para tu valoración inicial.', 'success');
+      showToast('Membresía seleccionada para tu simulación y valoración.', 'success');
     },
     [showToast]
   );

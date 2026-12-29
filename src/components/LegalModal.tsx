@@ -45,7 +45,7 @@ export const LegalModal: React.FC<{ docType: LegalDocType; onClose: () => void }
       subtitle: 'Estándares hospitalarios verificados',
       items: [
         `${BRAND.healthLicense}.`,
-        `Gestión de calidad certificada ${BRAND.isoBadge} en procesos de atención al paciente y esterilización.`,
+        `Referencia normativa: ${BRAND.complianceLabel} en procesos de atención al paciente y esterilización.`,
         'Central de esterilización con autoclave Clase B, trazabilidad por lote y monitoreo biológico periódico.',
         'Radiología digital CBCT de baja dosis y aire filtrado HEPA + desinfección UV-C en todas las suites.',
       ],

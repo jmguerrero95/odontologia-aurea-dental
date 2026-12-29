@@ -3,7 +3,7 @@ import { Calendar, Download, MessageCircle, Printer } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { generateQrSvg } from '../utils/qr';
 import { buildGoogleCalendarUrl, downloadIcsFile } from '../utils/calendar';
-import { buildWhatsAppUrl, formatReadableDate } from '../utils/format';
+import { buildWhatsAppUrl, capitalizeFirst, formatReadableDate } from '../utils/format';
 import type { Appointment } from '../context/ClinicContext';
 
 interface QrPassCardProps {
@@ -86,8 +86,8 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({ appointment, compact = f
           </div>
           <div>
             <dt className="text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-teal-hover">Fecha y hora</dt>
-            <dd className="mt-0.5 font-bold capitalize text-pine">
-              {formatReadableDate(appointment.dateISO)} · {appointment.timeLabel}
+            <dd className="mt-0.5 font-bold text-pine">
+              {capitalizeFirst(formatReadableDate(appointment.dateISO))} · {appointment.timeLabel}
             </dd>
           </div>
           <div>
